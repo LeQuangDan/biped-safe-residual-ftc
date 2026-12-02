@@ -1,0 +1,89 @@
+<mujoco model="biped10">
+  <!-- 10-DOF biped: per leg hip roll (x), hip pitch (y), knee (y), ankle pitch (y), ankle roll (x).
+       About 32 kg, leg segments 0.35 m. Generic design for the paper's simulation study. -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" integrator="RK4" gravity="0 0 -9.81">
+    <flag warmstart="enable"/>
+  </option>
+  <default>
+    <joint armature="0.08" damping="0.3" frictionloss="0.2" limited="true"/>
+    <geom contype="0" conaffinity="0" rgba="0.6 0.65 0.75 1"/>
+    <motor ctrllimited="true"/>
+    <default class="foot">
+      <geom contype="1" conaffinity="1" friction="1.0 0.02 0.001" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.3 0.3 0.35 1"/>
+    </default>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="20 5 0.1" contype="1" conaffinity="1" friction="1.0 0.02 0.001" rgba="0.9 0.9 0.9 1"/>
+    <body name="pelvis" pos="0 0 0.80">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0.12" mass="16" diaginertia="0.45 0.35 0.20"/>
+      <geom type="box" size="0.08 0.13 0.06" pos="0 0 0"/>
+      <geom type="box" size="0.07 0.11 0.14" pos="0 0 0.20"/>
+      <site name="imu" pos="0 0 0"/>
+      <!-- left leg -->
+      <body name="l_hip" pos="0 0.09 -0.06">
+        <joint name="l_hip_roll" axis="1 0 0" range="-0.5 0.5"/>
+        <inertial pos="0 0 0" mass="0.6" diaginertia="0.002 0.002 0.002"/>
+        <body name="l_thigh" pos="0 0 0">
+          <joint name="l_hip_pitch" axis="0 1 0" range="-1.6 1.0"/>
+          <inertial pos="0 0 -0.15" mass="4.5" diaginertia="0.050 0.050 0.008"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.35" size="0.04"/>
+          <body name="l_shank" pos="0 0 -0.35">
+            <joint name="l_knee" axis="0 1 0" range="-0.05 2.2"/>
+            <inertial pos="0 0 -0.15" mass="2.8" diaginertia="0.030 0.030 0.004"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.35" size="0.035"/>
+            <body name="l_ankle" pos="0 0 -0.35">
+              <joint name="l_ankle_pitch" axis="0 1 0" range="-1.0 1.0"/>
+              <inertial pos="0 0 0" mass="0.3" diaginertia="0.0005 0.0005 0.0005"/>
+              <body name="l_foot" pos="0 0 0">
+                <joint name="l_ankle_roll" axis="1 0 0" range="-0.5 0.5"/>
+                <inertial pos="0.02 0 -0.035" mass="0.9" diaginertia="0.002 0.004 0.005"/>
+                <geom class="foot" name="l_sole" type="box" size="0.11 0.055 0.015" pos="0.02 0 -0.04"/>
+                <site name="l_sole_site" pos="0 0 -0.055"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- right leg -->
+      <body name="r_hip" pos="0 -0.09 -0.06">
+        <joint name="r_hip_roll" axis="1 0 0" range="-0.5 0.5"/>
+        <inertial pos="0 0 0" mass="0.6" diaginertia="0.002 0.002 0.002"/>
+        <body name="r_thigh" pos="0 0 0">
+          <joint name="r_hip_pitch" axis="0 1 0" range="-1.6 1.0"/>
+          <inertial pos="0 0 -0.15" mass="4.5" diaginertia="0.050 0.050 0.008"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.35" size="0.04"/>
+          <body name="r_shank" pos="0 0 -0.35">
+            <joint name="r_knee" axis="0 1 0" range="-0.05 2.2"/>
+            <inertial pos="0 0 -0.15" mass="2.8" diaginertia="0.030 0.030 0.004"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.35" size="0.035"/>
+            <body name="r_ankle" pos="0 0 -0.35">
+              <joint name="r_ankle_pitch" axis="0 1 0" range="-1.0 1.0"/>
+              <inertial pos="0 0 0" mass="0.3" diaginertia="0.0005 0.0005 0.0005"/>
+              <body name="r_foot" pos="0 0 0">
+                <joint name="r_ankle_roll" axis="1 0 0" range="-0.5 0.5"/>
+                <inertial pos="0.02 0 -0.035" mass="0.9" diaginertia="0.002 0.004 0.005"/>
+                <geom class="foot" name="r_sole" type="box" size="0.11 0.055 0.015" pos="0.02 0 -0.04"/>
+                <site name="r_sole_site" pos="0 0 -0.055"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="l_hip_roll"    joint="l_hip_roll"    ctrlrange="-120 120"/>
+    <motor name="l_hip_pitch"   joint="l_hip_pitch"   ctrlrange="-150 150"/>
+    <motor name="l_knee"        joint="l_knee"        ctrlrange="-180 180"/>
+    <motor name="l_ankle_pitch" joint="l_ankle_pitch" ctrlrange="-100 100"/>
+    <motor name="l_ankle_roll"  joint="l_ankle_roll"  ctrlrange="-80 80"/>
+    <motor name="r_hip_roll"    joint="r_hip_roll"    ctrlrange="-120 120"/>
+    <motor name="r_hip_pitch"   joint="r_hip_pitch"   ctrlrange="-150 150"/>
+    <motor name="r_knee"        joint="r_knee"        ctrlrange="-180 180"/>
+    <motor name="r_ankle_pitch" joint="r_ankle_pitch" ctrlrange="-100 100"/>
+    <motor name="r_ankle_roll"  joint="r_ankle_roll"  ctrlrange="-80 80"/>
+  </actuator>
+</mujoco>
