@@ -47,18 +47,72 @@ def fig_time_response(seed=8, rho=0.25, payload=2.0):
 
 
 def fig_falls():
-    scen = ['Nominal', 'S1', 'S2', 'S3', 'S4a', 'S4b', 'S5', 'Mixed']
-    meth = [('PD', 'PD'), ('N10', 'TDE-NFTSM, K1=10'), ('N40', 'TDE-NFTSM, K1=40'), ('TDEC', 'TDEC, K1=10'),
-            ('Proposed', 'Proposed, K1=10')]
-    fig, ax = plt.subplots(figsize=(7.16, 2.1))
-    x = np.arange(len(scen)); w = 0.16
-    for i, (k, mn) in enumerate(meth):
-        v = [RES[s][mn]['fall'] for s in scen]
-        ax.bar(x + (i - 2) * w, v, w * 0.92, color=C[k], label=LAB[k])
-    ax.set_xticks(x); ax.set_xticklabels(scen); ax.set_ylabel('falls (%)'); ax.set_ylim(0, 105)
-    ax.grid(axis='x', visible=False)
-    ax.legend(ncol=5, fontsize=6.5, loc='upper center', bbox_to_anchor=(0.5, 1.2))
-    fig.tight_layout(); fig.savefig(OUT + 'falls.pdf'); plt.close(fig)
+    """Fall rate per scenario: one small panel per scenario, rounded bars, proposed highlighted."""
+    from matplotlib.patches import FancyBboxPatch
+    scen = [('Nominal', 'Nominal (no fault)'), ('S1', 'S1: knee, $\\rho$=0.25'), ('S2', 'S2: hip roll, $\\rho$=0.2'),
+            ('S3', 'S3: hip pitch, LOE + bias'), ('S4a', 'S4a: knee, $\\rho$=0.15'), ('S4b', 'S4b: ankle-pitch bias'),
+            ('S5', 'S5: intermittent knee'), ('Mixed', 'Mixed (random fault)')]
+    meth = [('PD', 'PD'), ('TDC', 'TDC'), ('TDEC', 'TDEC, K1=10'), ('NFTSM-10', 'TDE-NFTSM, K1=10'),
+            ('NFTSM-40', 'TDE-NFTSM, K1=40'), ('Proposed', 'Proposed, K1=10')]
+    GREY, BLUE, YMAX, BW = '#bcc6d2', '#257de0', 115, 0.72
+    fig, axs = plt.subplots(2, 4, figsize=(7.16, 3.7), sharey=True)
+    for ax, (key, title) in zip(axs.flat, scen):
+        ax.set_xlim(-0.6, len(meth) - 0.4); ax.set_ylim(0, YMAX)
+        ax.set_title(title, fontsize=7.2, loc='left', pad=3, fontweight='bold')
+        ax.set_xticks(range(len(meth)))
+        ax.set_xticklabels([m[0] for m in meth], rotation=50, ha='right', rotation_mode='anchor', fontsize=6)
+        for t in ax.get_xticklabels():
+            if t.get_text() == 'Proposed':
+                t.set_color(BLUE); t.set_fontweight('bold')
+        ax.grid(axis='x', visible=False); ax.grid(axis='y', ls=(0, (2, 2)), color='#e3e3e3', lw=0.5)
+        ax.set_axisbelow(True); ax.spines['left'].set_visible(False); ax.tick_params(axis='both', length=0)
+        ax.set_yticks([0, 25, 50, 75, 100])
+    for ax in axs[:, 0]:
+        ax.set_yticklabels(['0%', '25%', '50%', '75%', '100%'], fontsize=6.5)
+    fig.tight_layout(h_pad=0.8, w_pad=0.5)
+    for ax, (key, title) in zip(axs.flat, scen):
+        bb = ax.get_window_extent()
+        asp = (YMAX / bb.height) / ((len(meth) - 0.2) / bb.width)      # y-units per x-unit on screen
+        for i, (lab, mn) in enumerate(meth):
+            v = RES[key][mn]['fall']; col = BLUE if lab == 'Proposed' else GREY
+            r = min(0.14, v / asp / 2) if v > 0 else 0
+            if v > 0:
+                ax.add_patch(FancyBboxPatch((i - BW / 2, 0), BW, v, boxstyle=f'round,pad=0,rounding_size={r}',
+                                            mutation_aspect=asp, fc=col, ec='none', zorder=2))
+                ax.add_patch(plt.Rectangle((i - BW / 2, 0), BW, min(v, r * asp), fc=col, ec='none', zorder=2))  # square bottom
+            else:
+                ax.plot([i - BW / 2, i + BW / 2], [0.6, 0.6], color=col, lw=1.4, solid_capstyle='round', zorder=2)
+            ax.text(i, v + 2.5, f'{v:.0f}', ha='center', va='bottom', fontsize=6, zorder=3,
+                    color=BLUE if lab == 'Proposed' else '#4a5563', fontweight='bold' if lab == 'Proposed' else 'normal')
+    fig.savefig(OUT + 'falls.pdf'); fig.savefig(OUT + 'falls.png', dpi=200); plt.close(fig)
+
+
+def fig_falls_s1():
+    """S1 knee fault only: fall rate of every controller (single-column figure)."""
+    from matplotlib.patches import FancyBboxPatch
+    meth = [('PD', 'PD'), ('TDC', 'TDC'), ('TDEC', 'TDEC, K1=10'), ('NFTSM-10', 'TDE-NFTSM, K1=10'),
+            ('NFTSM-40', 'TDE-NFTSM, K1=40'), ('Proposed', 'Proposed, K1=10')]
+    GREY, BLUE, YMAX, BW = '#bcc6d2', '#257de0', 108, 0.66
+    fig, ax = plt.subplots(figsize=(3.5, 2.2))
+    ax.set_xlim(-0.6, len(meth) - 0.4); ax.set_ylim(0, YMAX)
+    ax.set_xticks(range(len(meth))); ax.set_xticklabels([m[0].replace('NFTSM-', 'NFTSM\n$K_1$=') for m in meth], fontsize=6.3)
+    for t in ax.get_xticklabels():
+        if t.get_text() == 'Proposed':
+            t.set_color(BLUE); t.set_fontweight('bold')
+    ax.set_yticks([0, 25, 50, 75, 100]); ax.set_yticklabels(['0%', '25%', '50%', '75%', '100%'], fontsize=6.5)
+    ax.set_ylabel('falls (24 episodes)', fontsize=7)
+    ax.grid(axis='x', visible=False); ax.grid(axis='y', ls=(0, (2, 2)), color='#e3e3e3', lw=0.5)
+    ax.set_axisbelow(True); ax.spines['left'].set_visible(False); ax.tick_params(axis='both', length=0)
+    fig.tight_layout(pad=0.3)
+    bb = ax.get_window_extent(); asp = (YMAX / bb.height) / ((len(meth) - 0.2) / bb.width)
+    for i, (lab, mn) in enumerate(meth):
+        v = RES['S1'][mn]['fall']; col = BLUE if lab == 'Proposed' else GREY; r = min(0.12, v / asp / 2)
+        ax.add_patch(FancyBboxPatch((i - BW / 2, 0), BW, v, boxstyle=f'round,pad=0,rounding_size={r}',
+                                    mutation_aspect=asp, fc=col, ec='none', zorder=2))
+        ax.add_patch(plt.Rectangle((i - BW / 2, 0), BW, min(v, r * asp), fc=col, ec='none', zorder=2))
+        ax.text(i, v + 2.5, f'{v:.0f}%', ha='center', va='bottom', fontsize=6.5, zorder=3,
+                color=BLUE if lab == 'Proposed' else '#4a5563', fontweight='bold' if lab == 'Proposed' else 'normal')
+    fig.savefig(OUT + 'falls_s1.pdf'); fig.savefig(OUT + 'falls_s1.png', dpi=250); plt.close(fig)
 
 
 def fig_pareto():
@@ -102,6 +156,6 @@ def fig_adversarial(joint=2, seed=3):
 
 
 if __name__ == '__main__':
-    fig_falls(); fig_pareto()
+    fig_falls(); fig_falls_s1(); fig_pareto()
     print('time', fig_time_response())
     print('adv', fig_adversarial())

@@ -1,6 +1,6 @@
 # Safety-filtered residual learning for fault-tolerant biped walking
 
-Simulation code for the paper *"Learning on Top of Model-Free Joint Control with a Policy-Independent Guarantee: Fault-Tolerant Walking of a Blade-Footed Biped"*.
+Simulation code for the paper *"Model-Free Fault-Tolerant Walking of a Biped Robot via Safe Residual Learning with a Policy-Independent Tracking Guarantee"*.
 
 The robot is a MuJoCo model of the physical biped (10 actuated joints, no ankle roll), built from its URDF and CAD meshes. Two foot versions are included:
 
@@ -67,6 +67,7 @@ On a server without a screen, prefix the commands with `MUJOCO_GL=egl`.
 | Videos to `../videos/` | `python3 make_videos.py` (`ORBIT=30` adds a slow camera orbit) | ~5 min |
 | Full fault comparison to `results_v6.json` | `python3 evaluate_sd.py` | ~40 min |
 | Tables and figures | `python3 make_tables_sd.py && python3 figures_sd.py` | ~3 min |
+| Robot figure and fall snapshots per controller | `python3 render_sd.py && python3 snapshots_fall_sd.py` | ~10 min |
 
 ## Retrain from scratch (optional)
 
@@ -108,6 +109,8 @@ code_sd/        main code (both robot versions)
   run_sd.py          one fault episode
   evaluate_sd.py     full comparison used in the paper
   view_walk.py       live viewer
+  figures_sd.py      paper figures (fall rates per scenario, S1 fall rates, Pareto, time response)
+  snapshots_fall_sd.py  snapshot strips of each controller falling under the knee fault
   make_videos.py     videos
 code/           shared helpers (ZMP planner, renderer)
 robot_v6/       URDF and simplified STL meshes, current feet (v6, used in the paper)

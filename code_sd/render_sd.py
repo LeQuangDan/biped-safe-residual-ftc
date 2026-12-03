@@ -1,4 +1,4 @@
-"""Figure: Dan's biped (photo) and its MuJoCo model built from the URDF."""
+"""Figure: MuJoCo model of the biped built from the URDF (front and side views)."""
 import os, sys, numpy as np
 os.environ.setdefault('MUJOCO_GL', 'egl')
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'code'))
@@ -21,9 +21,8 @@ d = mujoco.MjData(m); d.qpos[:] = q; mujoco.mj_forward(m, d)
 q[2] -= min(d.site('l_sole_site').xpos[2], d.site('r_sole_site').xpos[2])
 front = shot(m, q, [0.02, 0, 0.36], 1.35, 155, -12, 600, 760)
 side = shot(m, q, [0.02, 0, 0.36], 1.35, 90, -6, 600, 760)
-photo = plt.imread(os.path.join(HERE, '..', 'figures', 'robot_photo.jpg'))
-fig, axs = plt.subplots(1, 3, figsize=(7.16, 3.0), gridspec_kw=dict(width_ratios=[photo.shape[1] / photo.shape[0] * 760, 600, 600], wspace=0.03))
-for ax, im, lab in zip(axs, [photo, front, side], ['(a) hardware (earlier blade feet), in a gantry', '(b) MuJoCo model from the URDF and STL meshes', '(c) side view']):
+fig, axs = plt.subplots(1, 2, figsize=(5.0, 3.0), gridspec_kw=dict(wspace=0.03))
+for ax, im, lab in zip(axs, [front, side], ['(a) front view', '(b) side view']):
     ax.imshow(im); ax.set_xticks([]); ax.set_yticks([])
     for sp in ax.spines.values(): sp.set_visible(False)
     ax.set_xlabel(lab, fontsize=7)
