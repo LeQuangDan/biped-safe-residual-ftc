@@ -3,7 +3,8 @@ import json, sys, os, numpy as np
 from multiprocessing import Pool
 import run_sd
 
-POL = json.load(open('policy_sd.json'))
+import build_model as BM
+POL = json.load(open(BM.POLICY))
 W5 = np.array(POL['W']); W = np.vstack([W5, W5])
 KAP = ('adaptive', 2.0, 8.0)
 NEP = 24
@@ -91,7 +92,7 @@ def main():
     res = {}
     for (sn, mn), lst in grouped.items():
         res.setdefault(sn, {})[mn] = summarize(lst)
-    json.dump(res, open('results_sd.json', 'w'), indent=1)
+    json.dump(res, open(os.environ.get('OUT', BM.RESULTS), 'w'), indent=1)
     for sn, dct in res.items():
         print('==', sn)
         for mn, r in dct.items():

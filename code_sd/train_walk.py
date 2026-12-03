@@ -13,7 +13,7 @@ if os.environ.get('WALK_CTRL') == 'nftsm':
     CTRL = dict(method='NFTSM', K1=10.0, k2=0.03)      # train the gait on the paper's base joint controller
 elif os.environ.get('WALK_CTRL') == 'proposed':        # base controller + filtered residual (policy_sd.json)
     import json
-    _W5 = np.array(json.load(open('policy_sd.json'))['W'])
+    _W5 = np.array(json.load(open(__import__('build_model').POLICY))['W'])
     CTRL = dict(method='RL', K1=10.0, k2=0.03, W=np.vstack([_W5, _W5]), kappa=('adaptive', 2.0, 8.0))
 
 

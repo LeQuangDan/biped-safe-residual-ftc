@@ -62,11 +62,12 @@ def main(iters=30, n_dir=8, top=4, n_sc=6, step=0.02, noise=0.1, out='policy_sd.
             order = np.argsort(np.minimum(cp, cm))[:top]
             sd = np.concatenate([cp[order], cm[order]]).std() + 1e-8
             W = W - step / (top * sd) * np.einsum('k,kif->if', cp[order] - cm[order], d[order])
-            hist.append(dict(it=len(hist), cost_mean=float(c.mean()), cost_best=float(c.min()), sec=time.time() - t0))
+            hist.append(dict(it=len(hist), cost_mean=float(c.mean()), cost_best=float(c.min()), sec=time.time() - t0, W=W.tolist()))
             print(f"it {len(hist)-1:3d} mean {c.mean():.2f} best {c.min():.2f} ({time.time()-t0:.0f}s)", flush=True)
             json.dump(dict(W=W.tolist(), hist=hist, base=BASE, kappa=KAPPA), open(out, 'w'))
 
 
 if __name__ == '__main__':
     main(iters=int(sys.argv[1]) if len(sys.argv) > 1 else 30, noise=float(os.environ.get('NOISE', 0.01)),
-         step=float(os.environ.get('STEP', 0.01)), n_sc=int(os.environ.get('NSC', 8)))
+         step=float(os.environ.get('STEP', 0.01)), n_sc=int(os.environ.get('NSC', 8)),
+         out=os.environ.get('POLICY_OUT', __import__('build_model').POLICY))

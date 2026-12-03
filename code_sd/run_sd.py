@@ -12,7 +12,7 @@ DT_POL = 0.02
 
 def policy():
     if 'm' not in _POL:
-        _POL['m'], _POL['v'] = load(os.environ.get('GAIT', 'walk_blend'))
+        _POL['m'], _POL['v'] = load(__import__('build_model').GAIT)
     return _POL['m'], _POL['v']
 
 

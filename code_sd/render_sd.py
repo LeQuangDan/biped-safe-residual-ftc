@@ -8,7 +8,7 @@ from render_biped import render_model, shot
 import rl_walk_env as E
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-m = render_model(os.path.join(HERE, 'standup_v5.xml'))
+m = render_model(__import__('build_model').XML_PATH)
 for g in range(m.ngeom):
     if m.geom_contype[g] and m.geom_type[g] != mujoco.mjtGeom.mjGEOM_PLANE:
         m.geom_rgba[g, 3] = 0.0                      # hide simplified foot collision boxes
@@ -23,7 +23,7 @@ front = shot(m, q, [0.02, 0, 0.36], 1.35, 155, -12, 600, 760)
 side = shot(m, q, [0.02, 0, 0.36], 1.35, 90, -6, 600, 760)
 photo = plt.imread(os.path.join(HERE, '..', 'figures', 'robot_photo.jpg'))
 fig, axs = plt.subplots(1, 3, figsize=(7.16, 3.0), gridspec_kw=dict(width_ratios=[photo.shape[1] / photo.shape[0] * 760, 600, 600], wspace=0.03))
-for ax, im, lab in zip(axs, [photo, front, side], ['(a) hardware, suspended in a gantry', '(b) MuJoCo model from the URDF and STL meshes', '(c) side view']):
+for ax, im, lab in zip(axs, [photo, front, side], ['(a) hardware (earlier blade feet), in a gantry', '(b) MuJoCo model from the URDF and STL meshes', '(c) side view']):
     ax.imshow(im); ax.set_xticks([]); ax.set_yticks([])
     for sp in ax.spines.values(): sp.set_visible(False)
     ax.set_xlabel(lab, fontsize=7)

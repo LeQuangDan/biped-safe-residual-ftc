@@ -9,7 +9,7 @@ from render_biped import render_model, shot
 import eval_walk as EW, rl_walk_env as E
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ck = sys.argv[1]
+ck = sys.argv[1] if len(sys.argv) > 1 else __import__('build_model').GAIT
 model, venv = EW.load(ck)
 CTRL = dict(method='NFTSM', K1=10.0, k2=0.03) if os.environ.get('WALK_CTRL') == 'nftsm' else None
 env = E.BipedWalk(seed=1, v_range=(0.2, 0.2), push=False, payload=(0, 0), ctrl=CTRL); o, _ = env.reset(seed=1)
@@ -19,7 +19,7 @@ for k in range(400):
     Q.append(env.d.qpos.copy())
     if t: print('fell at', k); break
 Q = np.array(Q)
-m = render_model(os.path.join(HERE, 'standup_v5.xml'))
+m = render_model(__import__('build_model').XML_PATH)
 for g in range(m.ngeom):
     if m.geom_contype[g] and m.geom_type[g] != mujoco.mjtGeom.mjGEOM_PLANE:
         m.geom_rgba[g, 3] = 0.0

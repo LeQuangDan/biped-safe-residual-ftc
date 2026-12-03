@@ -3,10 +3,10 @@ on the MuJoCo model (hip yaw held at 0, ankle pitch keeps the sole level in pitc
 import os, sys, numpy as np, mujoco
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'code'))
 import gait as G
-from build_model import ANKLE_H
+from build_model import ANKLE_H, XML_PATH
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-XML = os.path.join(HERE, 'standup_v5.xml')
+XML = XML_PATH
 FOOT_Y = 0.1085                       # lateral ankle position at zero roll
 NJ = 10
 

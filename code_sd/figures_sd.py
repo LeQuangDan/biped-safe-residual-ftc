@@ -5,7 +5,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import run_sd
 
-POL = json.load(open('policy_sd.json')); W5 = np.array(POL['W']); W = np.vstack([W5, W5])
+import build_model as BM
+POL = json.load(open(BM.POLICY)); W5 = np.array(POL['W']); W = np.vstack([W5, W5])
 KAP = ('adaptive', 2.0, 8.0)
 C = {'Proposed': '#257de0', 'N10': '#f47230', 'N40': '#00b894', 'TDEC': '#f2a600', 'PD': '#ee7fac', 'TDC': '#8a6fd1'}
 LS = {'Proposed': '-', 'N10': '--', 'N40': '-.', 'TDEC': ':', 'PD': (0, (3, 1, 1, 1)), 'TDC': ':'}
@@ -15,11 +16,11 @@ plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'axes.linewidth': 0
                      'axes.spines.top': False, 'axes.spines.right': False, 'legend.frameon': False,
                      'axes.grid': True, 'grid.color': '#e6e6e6', 'grid.linewidth': 0.5, 'lines.linewidth': 1.1})
 OUT = '../figures/sd_'
-RES = json.load(open('results_sd.json'))
+RES = json.load(open(BM.RESULTS))
 KNEE = 3
 
 
-def fig_time_response(seed=0, rho=0.25, payload=2.0):
+def fig_time_response(seed=8, rho=0.25, payload=2.0):
     f = dict(joint=KNEE, kind='loe', rho=rho, phi=0.0, t=3.0)
     runs = {'N10': ('NFTSM', dict(K1=10.0)), 'N40': ('NFTSM', dict(K1=40.0)), 'PD': ('PD', {}),
             'Proposed': ('RL', dict(K1=10.0, W=W, kappa=KAP))}

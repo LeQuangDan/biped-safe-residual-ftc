@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="standup_v6_new_foot">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.056317 -0.089325 0.00011243"
+        rpy="0 0 0" />
+      <mass
+        value="4" />
+      <inertia
+        ixx="0.0034868"
+        ixy="-1.3745E-07"
+        ixz="2.4199E-07"
+        iyy="0.002464"
+        iyz="-3.5791E-06"
+        izz="0.0014882" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="R_HR">
+    <inertial>
+      <origin
+        xyz="0.051464 -0.014693 2.6671E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.8" />
+      <inertia
+        ixx="8.1933E-05"
+        ixy="8.747E-08"
+        ixz="3.9118E-08"
+        iyy="7.9558E-05"
+        iyz="3.7042E-09"
+        izz="7.2144E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_HR.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_HR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_R_HR"
+    type="revolute">
+    <origin
+      xyz="0.0542 -0.09 -0.096"
+      rpy="1.5708 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="R_HR" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="R_HY">
+    <inertial>
+      <origin
+        xyz="0.13489 -0.053647 6.4857E-06"
+        rpy="0 0 0" />
+      <mass
+        value="2" />
+      <inertia
+        ixx="0.00055652"
+        ixy="1.3692E-07"
+        ixz="-2.6406E-08"
+        iyy="0.00090667"
+        iyz="-5.2145E-09"
+        izz="0.00056205" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_HY.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_HY.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_R_HY"
+    type="revolute">
+    <origin
+      xyz="0.0492 0.01425 0"
+      rpy="1.5708 -5.2483E-05 -1.5708" />
+    <parent
+      link="R_HR" />
+    <child
+      link="R_HY" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="R_HP">
+    <inertial>
+      <origin
+        xyz="0.10909 0.0018767 0.018883"
+        rpy="0 0 0" />
+      <mass
+        value="2.5" />
+      <inertia
+        ixx="0.0029059"
+        ixy="-8.7649E-07"
+        ixz="-9.1913E-06"
+        iyy="0.0023568"
+        iyz="-0.00012815"
+        izz="0.00076741" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_HP.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_HP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_R_HP"
+    type="revolute">
+    <origin
+      xyz="0.1393 -0.0885 0"
+      rpy="0 0 1.5708" />
+    <parent
+      link="R_HY" />
+    <child
+      link="R_HP" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="R_K">
+    <inertial>
+      <origin
+        xyz="0.010286 -0.087354 -0.0043474"
+        rpy="0 0 0" />
+      <mass
+        value="0.8" />
+      <inertia
+        ixx="0.00095021"
+        ixy="9.5487E-06"
+        ixz="1.4044E-06"
+        iyy="9.0021E-05"
+        iyz="6.6256E-06"
+        izz="0.00090525" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_K.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.92157 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_K.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_R_K"
+    type="revolute">
+    <origin
+      xyz="0.0645 0 0.24"
+      rpy="0 0 0" />
+    <parent
+      link="R_HP" />
+    <child
+      link="R_K" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="R_FOOT">
+    <inertial>
+      <origin
+        xyz="-0.012 -0.028261 -0.020885"
+        rpy="0 0 0" />
+      <mass
+        value="0.3" />
+      <inertia
+        ixx="0.00011716"
+        ixy="-1.0009E-10"
+        ixz="8.2282E-11"
+        iyy="0.00012984"
+        iyz="-7.3233E-07"
+        izz="1.5647E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_FOOT.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/R_FOOT.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_R_FOOT"
+    type="revolute">
+    <origin
+      xyz="0.0055 -0.23995 0.005"
+      rpy="3.1416 0 3.1416" />
+    <parent
+      link="R_K" />
+    <child
+      link="R_FOOT" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="L_HR">
+    <inertial>
+      <origin
+        xyz="0.051464 -0.014693 2.6671E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.8" />
+      <inertia
+        ixx="8.1933E-05"
+        ixy="8.747E-08"
+        ixz="3.9118E-08"
+        iyy="7.9558E-05"
+        iyz="3.7042E-09"
+        izz="7.2144E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_HR.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_HR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_L_HR"
+    type="revolute">
+    <origin
+      xyz="0.0542 0.09 -0.096"
+      rpy="1.5708 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="L_HR" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="L_HY">
+    <inertial>
+      <origin
+        xyz="-0.1349 0.053647 6.4857E-06"
+        rpy="0 0 0" />
+      <mass
+        value="2" />
+      <inertia
+        ixx="0.00055652"
+        ixy="1.3692E-07"
+        ixz="2.6406E-08"
+        iyy="0.00090667"
+        iyz="5.2145E-09"
+        izz="0.00056205" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_HY.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_HY.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_L_HY"
+    type="revolute">
+    <origin
+      xyz="0.0492 0.014259 0"
+      rpy="1.5708 5.2483E-05 1.5708" />
+    <parent
+      link="L_HR" />
+    <child
+      link="L_HY" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="L_HP">
+    <inertial>
+      <origin
+        xyz="0.10907 0.0018699 -0.018925"
+        rpy="0 0 0" />
+      <mass
+        value="2.5" />
+      <inertia
+        ixx="0.0029037"
+        ixy="-7.6566E-07"
+        ixz="9.2039E-06"
+        iyy="0.0023482"
+        iyz="0.000128"
+        izz="0.00077331" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_HP.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_HP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_L_HP"
+    type="revolute">
+    <origin
+      xyz="-0.1393 0.0885 0"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="L_HY" />
+    <child
+      link="L_HP" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="L_K">
+    <inertial>
+      <origin
+        xyz="0.011193 -0.087203 0.004076"
+        rpy="0 0 0" />
+      <mass
+        value="0.8" />
+      <inertia
+        ixx="0.00090482"
+        ixy="8.4103E-06"
+        ixz="-1.8597E-06"
+        iyy="8.5691E-05"
+        iyz="-5.834E-06"
+        izz="0.00086375" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_K.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_K.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_L_K"
+    type="revolute">
+    <origin
+      xyz="0.0645 0 -0.24"
+      rpy="0 0 0" />
+    <parent
+      link="L_HP" />
+    <child
+      link="L_K" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+  <link
+    name="L_FOOT">
+    <inertial>
+      <origin
+        xyz="-0.012 -0.028291 0.019427"
+        rpy="0 0 0" />
+      <mass
+        value="0.3" />
+      <inertia
+        ixx="0.00011716"
+        ixy="1.001E-10"
+        ixz="8.1939E-11"
+        iyy="0.00012984"
+        iyz="7.3233E-07"
+        izz="1.5647E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_FOOT.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://standup_v6_new_foot/meshes/L_FOOT.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint_L_FOOT"
+    type="revolute">
+    <origin
+      xyz="0.0065 -0.23993 -0.0064583"
+      rpy="-3.1416 0 -3.1416" />
+    <parent
+      link="L_K" />
+    <child
+      link="L_FOOT" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="30"
+      velocity="10" />
+  </joint>
+</robot>

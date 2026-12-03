@@ -1,0 +1,1 @@
+selected it60 (validation 64 eps: base falls 3.1%, it10 falls 1.6%, it20 falls 3.1%, it30 falls 1.6%, it40 falls 1.6%, it50 falls 1.6%, it60 falls 1.6%, it70 falls 1.6%)

@@ -13,7 +13,7 @@ meth = (sys.argv[1] if len(sys.argv) > 1 else 'nftsm').lower()
 fault = dict(joint=3, kind='loe', rho=0.25, phi=0.0, t=3.0) if (len(sys.argv) > 2 and sys.argv[2] == 'knee') else None
 ctrl = dict(K1=10.0, k2=0.03, fault=fault)
 if meth == 'proposed':
-    W5 = np.array(json.load(open('policy_sd.json'))['W']); ctrl.update(method='RL', W=np.vstack([W5, W5]), kappa=('adaptive', 2.0, 8.0))
+    W5 = np.array(json.load(open(__import__('build_model').POLICY))['W']); ctrl.update(method='RL', W=np.vstack([W5, W5]), kappa=('adaptive', 2.0, 8.0))
 else:
     ctrl['method'] = {'nftsm': 'NFTSM', 'pd': 'PD'}[meth]
 model, venv = run_sd.policy()

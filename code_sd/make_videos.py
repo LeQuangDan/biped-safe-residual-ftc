@@ -18,7 +18,7 @@ ORBIT = float(os.environ.get('ORBIT', 0))      # degrees of slow camera orbit in
 
 
 def model():
-    m = render_model(os.path.join(HERE, 'standup_v5.xml'))
+    m = render_model(__import__('build_model').XML_PATH)
     for g in range(m.ngeom):
         if m.geom_contype[g] and m.geom_type[g] != mujoco.mjtGeom.mjGEOM_PLANE:
             m.geom_rgba[g, 3] = 0.0
@@ -89,8 +89,8 @@ def walk_video():
     encode(frames, os.path.join(OUT, 'walk_tde.mp4'))
 
 
-def fault_video(seed=0, rho=0.25, payload=2.0):
-    W5 = np.array(json.load(open(os.path.join(HERE, 'policy_sd.json')))['W']); W = np.vstack([W5, W5])
+def fault_video(seed=8, rho=0.25, payload=2.0):
+    W5 = np.array(json.load(open(os.path.join(HERE, __import__('build_model').POLICY)))['W']); W = np.vstack([W5, W5])
     f = dict(joint=3, kind='loe', rho=rho, phi=0.0, t=3.0)
     runs = [('TDE-NFTSM (base)', 'NFTSM', {}), ('PD', 'PD', {}),
             ('Proposed (base + safe RL residual)', 'RL', dict(W=W, kappa=('adaptive', 2.0, 8.0)))]

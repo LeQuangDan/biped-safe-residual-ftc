@@ -7,10 +7,11 @@ FLP = 0.002 / 0.3                                  # 0.3 s low-pass of the fault
 VSIG = float(os.environ.get("VSIG", 0.05)); VW = float(os.environ.get("VW", 2.0))
 import os, numpy as np, mujoco, gymnasium as gym
 from gymnasium import spaces
-from build_model import ANKLE_H
+from build_model import ANKLE_H, XML_PATH
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-XML = os.path.join(HERE, 'standup_v5.xml')
+XML = XML_PATH
+DZ = ANKLE_H - 0.0274          # extra sole height of the robot variant vs v5 (0 for v5): same joint posture
 NJ = 10
 TAU_MAX = np.tile([27.0, 27.0, 120.0, 120.0, 27.0], 2)
 KP = np.tile([1080.0, 144.0, 612.0, 306.0, 90.0], 2)     # stiff tracking (~60 rad/s), like the TDE loop
@@ -39,8 +40,8 @@ class BipedWalk(gym.Env):
         import gait_sd
         ik = gait_sd.IK(); bx = 0.0
         for _ in range(6):        # shift the base so that the CoM is above the middle of the feet
-            self.q0 = ik.solve(np.array([bx, 0, 0.64]), np.array([0.005, 0.1085, ANKLE_H]), np.array([0.005, -0.1085, ANKLE_H]))
-            bx += 0.02 - gait_sd.com_of(np.array([bx, 0, 0.64]), self.q0, ik)[0]
+            self.q0 = ik.solve(np.array([bx, 0, 0.64 + DZ]), np.array([0.005, 0.1085, ANKLE_H]), np.array([0.005, -0.1085, ANKLE_H]))
+            bx += 0.02 - gait_sd.com_of(np.array([bx, 0, 0.64 + DZ]), self.q0, ik)[0]
         self.observation_space = spaces.Box(-np.inf, np.inf, (3 + 3 + 3 + NJ * 3 + 2 + (2 * NJ if FOBS else 0),), np.float32)
         self.action_space = spaces.Box(-1.0, 1.0, (NJ,), np.float32)
         self.lsite, self.rsite = self.m.site('l_sole_site').id, self.m.site('r_sole_site').id
@@ -66,7 +67,7 @@ class BipedWalk(gym.Env):
         for gid in (self.lgeom, self.rgeom):
             m.geom_friction[gid, 0] = self.rng.uniform(0.6, 1.2)
         d.qpos[3:7] = [1, 0, 0, 0]; d.qpos[7:] = self.q0 + self.rng.normal(0, 0.02, NJ)
-        d.qpos[2] = 0.64
+        d.qpos[2] = 0.64 + DZ
         mujoco.mj_forward(m, d)
         d.qpos[2] -= min(d.site_xpos[self.lsite][2], d.site_xpos[self.rsite][2]) - 0.001
         mujoco.mj_forward(m, d)
@@ -147,7 +148,7 @@ class BipedWalk(gym.Env):
         fz = np.array([d.site_xpos[self.lsite][2], d.site_xpos[self.rsite][2]])
         r_clear = np.sum((1 - want_stance) * np.clip(fz / 0.04, 0, 1))      # lift the swing foot
         h = d.qpos[2]
-        r_h = np.exp(-((h - 0.62) ** 2) / 0.002)
+        r_h = np.exp(-((h - 0.62 - DZ) ** 2) / 0.002)
         r_up = up
         p_act = np.sum((a - self.a_prev) ** 2)
         p_tau = tau_sum / SUB / NJ
@@ -162,7 +163,7 @@ class BipedWalk(gym.Env):
         rew = (VW * r_v + 0.5 * r_clear - 0.2 * p_track + 0.5 * r_w + 1.0 * r_gait + 0.3 * r_h + 0.3 * r_up - 0.02 * p_act - 0.2 * p_tau
                - 0.05 * p_ang - 0.5 * slip + 0.2)
         self.a_prev = a.copy()
-        fell = h < 0.42 or up < 0.6 or not np.isfinite(d.qpos).all()
+        fell = h < 0.42 + DZ or up < 0.6 or not np.isfinite(d.qpos).all()
         trunc = self.k >= self.ep_len
         if fell:
             rew -= 5.0

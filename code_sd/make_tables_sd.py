@@ -1,6 +1,7 @@
 """LaTeX table for the fault study on Dan's robot (results_sd.json -> ../paper/tables_sd.tex)."""
 import json, math
-R = json.load(open('results_sd.json'))
+import build_model as BM
+R = json.load(open(BM.RESULTS))
 M = [('PD', 'PD'), ('TDC', 'TDC'), ('TDE-NFTSM, K1=10', 'NFTSM-10'), ('TDE-NFTSM, K1=40', 'NFTSM-40'),
      ('TDEC, K1=10', 'TDEC'), ('Proposed, K1=10', 'Proposed')]
 S = ['Nominal', 'S1', 'S2', 'S3', 'S4a', 'S4b', 'S5', 'Mixed']

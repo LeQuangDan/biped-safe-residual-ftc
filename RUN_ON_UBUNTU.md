@@ -29,7 +29,7 @@ python3 view_walk.py proposed knee    # knee fault, proposed controller (keeps w
 ## 3. Reproduce the results (any machine; on a server without a screen add `MUJOCO_GL=egl`)
 | Step | Command | Time on 4 cores |
 |---|---|---|
-| Walking test (18 runs) | `WNHZ=15 WALK_CTRL=nftsm python3 eval_walk.py walk_blend` | ~3 min |
+| Walking test (18 runs) | `WNHZ=15 WALK_CTRL=nftsm python3 eval_walk.py walk_v6` | ~3 min |
 | Videos (`../videos/*.mp4`) | `python3 make_videos.py` | ~5 min |
 | Full fault comparison -> `results_sd.json` | `python3 evaluate_sd.py` | ~40 min |
 | Paper tables and figures | `python3 make_tables_sd.py && python3 figures_sd.py` | ~3 min |
@@ -37,9 +37,10 @@ python3 view_walk.py proposed knee    # knee fault, proposed controller (keeps w
 ## 4. Retrain from scratch (optional)
 | Step | Command | Time |
 |---|---|---|
-| PD walking policy | `python3 train_walk.py 8e6 walk_ppo2` | ~2 h |
-| PD-to-TDE curriculum -> `walk_blend` | `bash resume_blend.sh` | ~75 min |
-| Safe-RL residual -> `policy_sd.json` | `bash resume_ars.sh` (then keep the best iteration) | ~35 min |
+| PD walking policy (blade feet) | `ROBOT=v5 python3 train_walk.py 8e6 walk_ppo2` | ~2 h |
+| PD-to-TDE curriculum -> `walk_blend` (blade feet) | `ROBOT=v5 bash resume_blend.sh` | ~75 min |
+| Fine-tune on the current feet -> `walk_v6` | `WALK_CTRL=nftsm WNHZ=15 BLEND_RAMP=0 python3 train_walk.py 2e6 walk_v6 walk_blend` | ~25 min |
+| Safe-RL residual -> `policy_v6.json` | `bash resume_ars.sh`, then `python3 select_sd.py policy_v6.json` | ~40 min |
 
 The shell scripts resume from the last checkpoint if interrupted. See `README.md` for what each file does.
 
